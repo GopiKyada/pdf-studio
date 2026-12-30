@@ -386,8 +386,7 @@ export function mountEditor(root) {
         $("bold").checked = !!existing.bold;
       }
       $("remove").hidden = !edit || edit.reverted;
-      if (innerWidth <= 720)
-        $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
+      
     }
     draw();
   }
