@@ -889,3 +889,112 @@ textarea::placeholder {
     height: auto;
   }
 }
+
+/* Mobile Responsive Design */
+@media (max-width: 720px) {
+  html, body, #root {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding: 12px;
+    height: auto;
+  }
+
+  .top-actions {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+  }
+
+  .top-actions .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px;
+  }
+
+  .tools, .zoomtools {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .utility-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .utility-button {
+    min-width: 0;
+    min-height: 64px;
+    white-space: normal;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+
+  .pages {
+    display: none;
+  }
+
+  .document {
+    width: 100%;
+    height: 60dvh;
+    min-height: 360px;
+  }
+
+  .stage {
+    padding: 10px;
+    overflow: auto;
+    touch-action: pan-x pan-y;
+  }
+
+  .inspector {
+    width: 100%;
+    border: none;
+  }
+
+  .panel-content {
+    padding: 15px;
+    overflow: visible;
+  }
+
+  input, textarea, select {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .pdf-tools-dialog {
+    width: calc(100% - 20px);
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .pdf-tools-footer {
+    flex-wrap: wrap;
+  }
+
+  .pdf-tools-footer .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}
