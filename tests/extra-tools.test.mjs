@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {makeZip,readZip,crc32} from '../src/lib/zip-utils.mjs';
+import {parsePages,splitPdf,enhancePixels} from '../src/lib/extra-tools.mjs';
+globalThis.window=globalThis;
+createRequire(import.meta.url)('../public/vendor/pdf-lib.js');
+const lib=globalThis.PDFLib;
+assert.deepEqual(parsePages('3,1-2,3',4),[3,1,2]);assert.deepEqual(parsePages('all',3),[1,2,3]);assert.throws(()=>parsePages('4',3),/between/);assert.throws(()=>parsePages('2-1',3));
+const d=await lib.PDFDocument.create();d.addPage([100,200]);d.addPage([200,300]);d.addPage([300,400]);const bytes=await d.save(),file={name:'test.pdf',arrayBuffer:()=>Promise.resolve(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength))};
+const extracted=await splitPdf(lib,file,'3,1',false);const doc=await lib.PDFDocument.load(extracted[0].bytes);assert.deepEqual(doc.getPages().map(p=>p.getWidth()),[300,100]);
+const each=await splitPdf(lib,file,'all',true);assert.equal(each.length,3);for(const item of each)assert.equal((await lib.PDFDocument.load(item.bytes)).getPageCount(),1);
+const zip=makeZip(each),read=readZip(await zip.arrayBuffer());assert.equal(read.names().length,3);assert.equal(crc32(await read.bytes(each[0].name)),crc32(each[0].bytes));
+const pixels=new Uint8ClampedArray([30,30,30,255,220,220,220,255]);enhancePixels(pixels,'bw');assert.deepEqual([...pixels],[0,0,0,255,255,255,255,255]);
+console.log('PASS: page ranges, split order, individual PDFs, ZIP integrity, black/white filter.');
